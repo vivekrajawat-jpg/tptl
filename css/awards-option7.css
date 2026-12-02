@@ -1,0 +1,283 @@
+/* ==========================================================
+   Awards & Recognition — OPTION 7 (white cards, 4 in a row)
+   Section, title, orange glow, liquid & lightbox come from
+   awards-option3.css (same as option 6), so the hero → awards
+   page transition lands on the same title position.
+   ========================================================== */
+
+.awards7__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(16px, 1.6vw, 24px);
+  align-items: stretch;
+  padding-top: 10px;              /* room for the raised active card */
+}
+
+/* ---------- close button (top right, outline) ---------- */
+.awards7__close {
+  position: fixed;
+  z-index: 50;
+  top: 24px;
+  right: 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 42px;
+  padding: 0 6px 0 18px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  background: transparent;
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  opacity: 0;
+  animation: awards7In 600ms var(--ease-out) 500ms forwards;
+  transition: border-color 250ms var(--ease-out), color 250ms var(--ease-out), background 250ms var(--ease-out);
+}
+.awards7__close-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  transition: transform 350ms var(--ease-out);
+}
+.awards7__close:hover,
+.awards7__close:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(245, 130, 32, 0.08);
+  outline: none;
+}
+.awards7__close:hover .awards7__close-icon,
+.awards7__close:focus-visible .awards7__close-icon { transform: rotate(90deg); }
+
+/* leaving: page fades back down to the hero */
+body.is-closing .awards3 {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 380ms ease, transform 380ms var(--ease-out);
+}
+body.is-closing .awards7__close { opacity: 0; transition: opacity 200ms ease; }
+
+@media (max-width: 599px) {
+  .awards7__close { top: 14px; right: 14px; height: 38px; padding-left: 14px; font-size: 12px; }
+  .awards7__close-icon { width: 26px; height: 26px; }
+}
+
+/* ---------- card ---------- */
+.awards7__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(18px, 1.7vw, 26px);
+  background: #FFFFFF;
+  color: var(--ink);
+  border-radius: 16px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.32);
+  cursor: pointer;
+  outline: none;
+  transition:
+    transform 420ms var(--ease-out),
+    box-shadow 420ms var(--ease-out);
+  /* entrance */
+  opacity: 0;
+  translate: 0 28px;
+  animation: awards7In 700ms var(--ease-out) forwards;
+  animation-delay: calc(250ms + var(--i, 0) * 110ms);
+}
+.awards7__card.is-active {
+  transform: translateY(-8px);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+}
+.awards7__card:focus-visible { box-shadow: 0 0 0 3px var(--accent), 0 30px 70px rgba(0, 0, 0, 0.45); }
+
+@keyframes awards7In {
+  to { opacity: 1; translate: 0 0; }
+}
+
+/* image */
+.awards7__media {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 1144 / 760;       /* award-*-v5-img.jpg */
+  border-radius: 8px;
+  overflow: hidden;
+  background: #EEE9E4;
+}
+.awards7__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 700ms var(--ease-out);
+}
+.awards7__card.is-active .awards7__media img { transform: scale(1.04); }
+
+.awards7__badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: #FCEFD2;
+  color: #8A6414;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+.awards7__badge--silver { background: #EDEDEE; color: #55585C; }
+.awards7__badge--plain  { background: #FFFFFF; color: var(--ink); }
+
+/* text */
+.awards7__tag {
+  display: block;
+  margin-top: clamp(18px, 1.8vw, 26px);
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #E2781C;
+}
+.awards7__title {
+  margin: 10px 0 12px;
+  font-family: var(--font-display);
+  font-size: clamp(20px, 1.75vw, 27px);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.awards7__desc {
+  margin: 0 0 22px;
+  font-family: var(--font-display);
+  font-size: clamp(14px, 1.05vw, 16px);
+  line-height: 1.65;
+  color: #5F5A58;
+}
+
+/* footer — pinned to the bottom so all cards line up */
+.awards7__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 1px solid #E8E5E2;
+}
+.awards7__year {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #7A7573;
+}
+.awards7__cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid #D9D5D2;
+  background: #F7F6F4;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 300ms var(--ease-out), border-color 300ms var(--ease-out), color 300ms var(--ease-out), box-shadow 300ms var(--ease-out);
+}
+.awards7__cta svg { position: absolute; transition: opacity 250ms ease, transform 300ms var(--ease-out); }
+.awards7__cta .i-go   { opacity: 0; transform: translateX(-6px); }   /* →  (active) */
+.awards7__cta .i-open { opacity: 1; }                                /* ↗  (idle)   */
+
+.awards7__card.is-active .awards7__cta {
+  border-color: transparent;
+  background: linear-gradient(180deg, #F89A45 0%, var(--accent) 55%, var(--accent-dark) 100%);
+  color: #FFFFFF;
+  box-shadow: 0 8px 18px rgba(245, 130, 32, 0.4);
+}
+.awards7__card.is-active .awards7__cta .i-go   { opacity: 1; transform: translateX(0); }
+.awards7__card.is-active .awards7__cta .i-open { opacity: 0; transform: translate(4px, -4px); }
+.awards7__cta:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* ---------- desktop: whole section = 662px tall, compact cards ----------
+   Heading + cards are centred vertically (js/hero-awards.js flies the hero
+   patch text to where the heading ends up). */
+@media (min-width: 1100px) {
+  /* window taller than 662px → keep the 662px section in the middle of the screen */
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .awards3 {
+    flex: 0 0 auto;
+    height: 662px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .awards3__container { width: 100%; }
+  .awards7__grid { padding-top: 0; }
+  .awards3__header { margin-bottom: 58px; }   /* more air between heading and cards */
+
+  .awards7__card { padding: 18px 18px 16px; border-radius: 14px; }
+  .awards7__media { aspect-ratio: 1144 / 700; }
+  .awards7__media img { object-position: center 60%; }
+  .awards7__badge { top: 10px; left: 10px; padding: 4px 11px; font-size: 11px; }
+
+  .awards7__tag { margin-top: 16px; font-size: 11px; }
+  .awards7__title {
+    margin: 7px 0 8px;
+    font-size: clamp(19px, 1.45vw, 22px);
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+  .awards7__desc {
+    margin-bottom: 14px;
+    font-size: 14px;
+    line-height: 1.55;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+  }
+  .awards7__foot { padding-top: 12px; }
+  .awards7__year { font-size: 12px; }
+  .awards7__cta { width: 40px; height: 40px; }
+  .awards7__cta svg { width: 16px; height: 16px; }
+}
+
+/* ---------- tablet: 2 × 2 ---------- */
+@media (max-width: 1099px) {
+  .awards7__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .awards7__title { font-size: 24px; }
+}
+
+/* ---------- mobile: 1 column ---------- */
+@media (max-width: 599px) {
+  .awards7__grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .awards7__card.is-active { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .awards7__card { animation: none; opacity: 1; translate: none; transition: none; }
+  .awards7__media img { transition: none; }
+}

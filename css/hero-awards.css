@@ -1,0 +1,219 @@
+/* =========================================================
+   HERO — "Awards & Recognition" patch + trophy
+   1) Pops in as a small white patch under the slider lines.
+   2) After all 5 slides have played, it glides to the right of
+      "Scroll down" and a small trophy rises out from behind it.
+   3) Click (patch or trophy) → dark veil wipes up, the title
+      flies to the top and index-option-6.html opens.
+   ========================================================= */
+
+/* the hidden trophy sits just below the patch (under the fold); clip it so it
+   never makes the page scrollable — otherwise a wheel/scroll nudges the banner up */
+.hero-pin { overflow: hidden; overflow: clip; }
+
+.hawards {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  top: 0;
+  display: block;
+  text-decoration: none;
+  color: #FFFFFF;
+  opacity: 0;
+  transform: scale(.6);
+  transform-origin: center center;   /* pops from its own centre */
+  pointer-events: none;
+  /* left/top are set by js/hero-awards.js */
+  transition:
+    left 900ms cubic-bezier(.65, 0, .35, 1),
+    top 900ms cubic-bezier(.65, 0, .35, 1),
+    opacity 420ms cubic-bezier(.2, .7, .2, 1),
+    transform 620ms cubic-bezier(.34, 1.56, .64, 1);
+}
+.hawards.is-in {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+.hawards.no-move { transition-property: opacity, transform; }
+
+/* ---------- black patch, white text ---------- */
+.hawards__patch {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  width: max-content;
+  align-items: center;
+  gap: 7px;
+  height: 22px;
+  padding: 0 11px 0 9px;
+  background: #0A0809;
+  border: 1px solid rgb(255 255 255 / .16);   /* keeps the edge visible on dark video */
+  border-radius: 4px;
+  box-shadow: 0 6px 18px rgb(0 0 0 / .45);
+  white-space: nowrap;
+  transition: transform 260ms cubic-bezier(.2, .7, .2, 1), box-shadow 260ms cubic-bezier(.2, .7, .2, 1);
+}
+.hawards__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #F58220;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 0 rgb(245 130 32 / .55);
+  animation: hawardsPulse 2s ease-out infinite;
+}
+.hawards__label {
+  font-family: "Raleway", var(--font-display);
+  font-weight: 700;
+  font-size: 10.5px;
+  line-height: 1;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.hawards__label em { font-style: normal; color: #F58220; }
+
+.hawards:hover .hawards__patch,
+.hawards:focus-visible .hawards__patch {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgb(0 0 0 / .55);
+  border-color: rgb(245 130 32 / .55);
+}
+.hawards:focus-visible { outline: none; }
+.hawards:focus-visible .hawards__patch { outline: 2px solid #F58220; outline-offset: 3px; }
+
+@keyframes hawardsPulse {
+  0%   { box-shadow: 0 0 0 0 rgb(245 130 32 / .55); }
+  70%  { box-shadow: 0 0 0 6px rgb(245 130 32 / 0); }
+  100% { box-shadow: 0 0 0 0 rgb(245 130 32 / 0); }
+}
+
+/* ---------- trophy (rises from behind the patch) ---------- */
+.hawards__trophy {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: 50%;
+  width: 46px;      /* gold statuette cutout is 406×1000 */
+  height: 108px;
+  margin-left: -23px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(70%) scale(.35);
+  transform-origin: 50% 100%;
+  transition:
+    transform 900ms cubic-bezier(.34, 1.56, .64, 1),
+    opacity 300ms ease;
+}
+.hawards__trophy-float {
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(0 6px 10px rgb(0 0 0 / .45));
+}
+/* (no CSS mask here: a mask image is blocked when the page is opened
+   straight from disk (file://) and would hide the trophy) */
+.hawards__trophy-shape {
+  position: absolute;
+  inset: 0;
+}
+.hawards__trophy img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: 50% 100%;
+}
+/* soft orange glow under the trophy */
+.hawards__trophy::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 70px;
+  height: 26px;
+  margin-left: -35px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(245 130 32 / .55), transparent);
+  filter: blur(4px);
+  opacity: 0;
+  transition: opacity 600ms ease 400ms;
+}
+
+.hawards.is-side .hawards__trophy {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+  transition-delay: 820ms, 820ms;   /* after the patch has arrived */
+}
+.hawards.is-side .hawards__trophy::before { opacity: 1; transition-delay: 1300ms; }
+.hawards.is-side .hawards__trophy-float {
+  animation: hawardsFloat 3.2s ease-in-out 1.8s infinite;
+}
+.hawards.is-side .hawards__trophy img {
+  animation: hawardsShine 3.6s ease-in-out 1.6s infinite;
+}
+.hawards.is-side:hover .hawards__trophy { transform: translateY(-4px) scale(1.08); transition-delay: 0s, 0s; }
+
+@keyframes hawardsFloat {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-4px); }
+}
+/* silver glint */
+@keyframes hawardsShine {
+  0%, 60%, 100% { filter: brightness(1); }
+  75%           { filter: brightness(1.45) contrast(1.05); }
+}
+
+/* ---------- page transition to option 6 ---------- */
+.hawards-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #0A0809;          /* same as the option-6 section */
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 700ms cubic-bezier(.76, 0, .24, 1);
+  pointer-events: all;
+}
+.hawards-veil.is-up { clip-path: inset(0 0 0 0); }
+
+/* patch on the right → the awards screen opens from the bottom-right
+   (where the patch is) and spreads to the top-left */
+.hawards-veil--corner {
+  clip-path: circle(0px at var(--ox, 100%) var(--oy, 100%));
+  transition: clip-path 900ms cubic-bezier(.65, 0, .35, 1);
+}
+.hawards-veil--corner.is-up {
+  clip-path: circle(var(--r, 150vmax) at var(--ox, 100%) var(--oy, 100%));
+}
+
+.hawards-fly {
+  position: fixed;
+  z-index: 10000;
+  left: 0;
+  top: 0;
+  margin: 0;
+  font-family: "Raleway", var(--font-display);
+  font-weight: 700;
+  font-size: 24px;              /* = .awards3__title */
+  line-height: 1.15;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #FFFFFF;
+  transform-origin: 0 0;
+  pointer-events: none;
+  transition:
+    transform 1000ms cubic-bezier(.76, 0, .24, 1),
+    color 500ms ease 250ms;
+}
+.hawards-fly em { font-style: normal; color: #F58220; }
+.hawards-fly.is-flying { color: #FFFFFF; }
+
+.hawards.is-leaving { opacity: 0; transition: opacity 200ms ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hawards, .hawards *, .hawards-veil, .hawards-fly {
+    transition-duration: .01ms !important;
+    animation: none !important;
+  }
+}
