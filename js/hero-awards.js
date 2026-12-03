@@ -194,12 +194,15 @@
     document.body.appendChild(fly);
 
     // final spot = .awards3__title on option 7. Desktop: the 662px section sits in the
-    // middle of the window and the title is ~89px (≥1280px wide) / ~87px (1100–1279px)
-    // inside it. Smaller screens: the section's clamp(80px, 10vw, 140px) top padding.
+    // middle of the window; inside it the title is ~65px down at ≥1280px wide, and a bit
+    // lower on 1100–1279px screens (narrower cards are shorter, so the centred block is
+    // shorter): measured 73px at 1200, 83px at 1110. Smaller screens: the section's
+    // clamp(80px, 10vw, 140px) top padding.
     var vw = window.innerWidth;
     var vh = window.innerHeight;
+    var inSection = vw >= 1280 ? 65 : 65 + (1280 - vw) * 0.107;
     var toTop = vw >= 1100
-      ? Math.max(0, (vh - 662) / 2) + (vw >= 1280 ? 89 : 87)
+      ? Math.max(0, (vh - 662) / 2) + inSection
       : Math.min(140, Math.max(80, vw * 0.10));
     var fr = fly.getBoundingClientRect();
     var toLeft = (vw - fr.width) / 2;

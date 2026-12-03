@@ -211,6 +211,34 @@
 
 .hawards.is-leaving { opacity: 0; transition: opacity 200ms ease; }
 
+/* mobile / tablet (no "Scroll down" hint → patch + trophy sit on the right,
+   just above the slider lines): lift heading, text and button so they stay
+   clear of the trophy. Desktop (≥1024px) is untouched. */
+@media (max-width: 1023px) {
+  .hero-pin .hero__slides {
+    padding-bottom: calc(196px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* mobile: all 5 slides start at the same top line. The slides share one grid
+   cell; the cell is as tall as the tallest slide and sits at the bottom (same
+   spot as before), and every slide hangs from the top of that cell — so the
+   heading, text and button begin at the same height on every slide. */
+@media (max-width: 767px) {
+  .hero-pin .hero__slides {
+    align-content: end;
+    align-items: start;
+    padding-bottom: calc(198px + env(safe-area-inset-bottom, 0px));  /* tallest slide stays ~12px clear of the trophy */
+  }
+}
+
+/* mobile, slide 5 (defence): the phone image was extended with more sea at the
+   bottom (…-protect-ext.webp), so it can be shown from lower down — the ship
+   sits higher on screen and the heading/text no longer cover it */
+@media (max-width: 767px) {
+  .hero__bg[data-bg="4"] .hero__image { object-position: 50% 62%; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hawards, .hawards *, .hawards-veil, .hawards-fly {
     transition-duration: .01ms !important;

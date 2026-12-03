@@ -15,8 +15,13 @@
 
   cards.forEach(function (card, i) {
     card.style.setProperty("--i", i);
-    if (canHover) card.addEventListener("mouseenter", function () { activate(card); });
+    // highlight follows the mouse / keyboard focus, like the site's cards
+    if (canHover) {
+      card.addEventListener("mouseenter", function () { activate(card); });
+      card.addEventListener("mouseleave", function () { card.classList.remove("is-active"); });
+    }
     card.addEventListener("focus", function () { activate(card); });
+    card.addEventListener("blur", function () { card.classList.remove("is-active"); });
     card.addEventListener("click", function () { activate(card); openBox(card); });
     card.addEventListener("keydown", function (e) {
       if (e.target !== card) return;
