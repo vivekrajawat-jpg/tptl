@@ -223,9 +223,52 @@ body.is-closing .awards7__close { opacity: 0; transition: opacity 200ms ease; }
   .awards7__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-/* ---------- mobile: 1 column ---------- */
-@media (max-width: 599px) {
-  .awards7__grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+/* ---------- mobile: swipe slider ----------
+   One card at a time (~84% wide so the next card peeks in), swipe left/right,
+   snaps to each card; dots below follow the swipe (js/awards-option7.js). */
+.awards7__dots { display: none; }
+
+@media (max-width: 767px) {
+  .awards7__grid {
+    display: flex;
+    gap: 16px;
+    margin: 0 -20px;                 /* bleed to the screen edges … */
+    padding: 4px 20px 10px;          /* … but keep the first card aligned */
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 20px;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .awards7__grid::-webkit-scrollbar { display: none; }
+  .awards7__card {
+    flex: 0 0 84%;
+    height: auto;
+    scroll-snap-align: start;
+  }
+
+  .awards7__dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 18px;
+  }
+  .awards7__dot {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    transition: width 300ms var(--ease-out), background 300ms var(--ease-out);
+  }
+  .awards7__dot[aria-current="true"] {
+    width: 24px;
+    background: var(--accent);
+  }
+  .awards7__dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

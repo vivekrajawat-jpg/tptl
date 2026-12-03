@@ -34,6 +34,46 @@
     });
   });
 
+  /* ---------- mobile slider dots (CSS turns the grid into a swipe row ≤767px) ---------- */
+  var dotsWrap = document.createElement("div");
+  dotsWrap.className = "awards7__dots";
+  dotsWrap.setAttribute("role", "group");
+  dotsWrap.setAttribute("aria-label", "Award slides");
+  var dots = cards.map(function (card, i) {
+    var d = document.createElement("button");
+    d.type = "button";
+    d.className = "awards7__dot";
+    d.setAttribute("aria-label", "Show award " + (i + 1));
+    d.addEventListener("click", function () {
+      grid.scrollTo({ left: card.offsetLeft - grid.offsetLeft - parseFloat(getComputedStyle(grid).paddingLeft || 0), behavior: "smooth" });
+    });
+    dotsWrap.appendChild(d);
+    return d;
+  });
+  grid.parentNode.insertBefore(dotsWrap, grid.nextSibling);
+
+  function currentSlide() {
+    // card whose left edge is closest to the grid's visible left edge
+    var left = grid.getBoundingClientRect().left + (parseFloat(getComputedStyle(grid).paddingLeft) || 0);
+    var best = 0, bestDist = Infinity;
+    cards.forEach(function (c, i) {
+      var dist = Math.abs(c.getBoundingClientRect().left - left);
+      if (dist < bestDist) { bestDist = dist; best = i; }
+    });
+    return best;
+  }
+  function syncDots() {
+    var cur = currentSlide();
+    dots.forEach(function (d, i) { d.setAttribute("aria-current", i === cur ? "true" : "false"); });
+  }
+  var dotRaf = 0;
+  grid.addEventListener("scroll", function () {
+    cancelAnimationFrame(dotRaf);
+    dotRaf = requestAnimationFrame(syncDots);
+  }, { passive: true });
+  window.addEventListener("resize", syncDots);
+  syncDots();
+
   /* ---------- close → back to the hero banner ---------- */
   var closeLink = document.getElementById("awardsClose");
   if (closeLink) {
